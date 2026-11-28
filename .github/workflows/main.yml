@@ -1,0 +1,168 @@
+name: Build UMKM POS (Android APK + Windows Installer Only)
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main, master]
+
+permissions:
+  contents: read
+
+jobs:
+  build-android-apk:
+    name: Build Android APK
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout source
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Setup Java
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+
+      - name: Setup Android SDK
+        uses: android-actions/setup-android@v4
+        with:
+          packages: 'platform-tools platforms;android-35 build-tools;35.0.0'
+
+      - name: Install dependencies
+        run: npm install --no-audit --no-fund --include=dev
+
+      - name: Verify offline QR and scanner assets
+        run: |
+          test -s www/vendor/qrcode.min.js
+          test -s www/vendor/barcode-scanner.js
+
+      - name: Generate Android project
+        run: npx cap add android
+
+      - name: Sync Capacitor
+        run: npx cap sync android
+
+      - name: Verify native Android plugin sources
+        run: |
+          test -f native/android/src/main/java/id/posmini/tokokelontong/PosMiniPrinterPlugin.java
+          test -f native/android/AndroidManifest.permissions.xml
+          test -f native/server/PosMiniServerPlugin.java
+          test -f native/server/Pbkdf2Sha256.java
+
+      - name: Verify Android PBKDF2 compatibility
+        run: python3 tests/test_pbkdf2_android_compat.py
+
+      - name: Install native printer and Server plugins
+        run: python3 scripts/install-native-printer.py
+
+      - name: Install UMKM POS branding
+        run: |
+          python3 -m pip install Pillow
+          python3 scripts/install-branding.py
+
+      - name: Build debug APK
+        working-directory: android
+        run: |
+          chmod +x gradlew
+          ./gradlew assembleDebug
+
+      - name: Upload Android APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: UMKMPOS-Android-APK
+          path: android/app/build/outputs/apk/debug/app-debug.apk
+          if-no-files-found: error
+          retention-days: 30
+
+  build-windows-exe:
+    name: Build Windows Installer
+    runs-on: windows-latest
+    steps:
+      - name: Checkout source
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Install dependencies
+        run: npm install --no-audit --no-fund --include=dev
+
+      - name: Verify offline QR and scanner assets
+        run: |
+          if (!(Test-Path -Path 'www/vendor/qrcode.min.js')) { throw 'QR Code local asset was not generated' }
+          if (!(Test-Path -Path 'www/vendor/barcode-scanner.js')) { throw 'Barcode scanner bridge was not generated' }
+
+      - name: Run regression tests for local Cashier, optional LAN Server, production, UI, and multi-device flows
+        run: |
+          node --check electron/main.cjs
+          node --check electron/preload.cjs
+          node --check electron/local-server.cjs
+          node --check www/posmini-server-bridge.js
+          node --check www/payment-card-utils.js
+          node --check www/transaction-history-utils.js
+          node --check www/app.js
+          node --check www/umkm-module.js
+          node --check www/vector-icons.js
+          node --check www/qr-pairing.js
+          node --check scripts/copy-qr-vendor.cjs
+          node tests/test_windows_local_server.cjs
+          node tests/test_auto_production_server.cjs
+          node tests/test_full_backup_contract.cjs
+          node tests/test_umkm_core.cjs
+          node tests/test_umkm_module_contract.cjs
+          node tests/test_umkm_storage_isolation.cjs
+          node tests/test_single_device_offline_server.cjs
+          node tests/test_cashier_standalone_no_lan_server.cjs
+          node tests/test_payment_card_utils.cjs
+          node tests/test_background_sync_policy.cjs
+          node tests/test_planogram_workflow.cjs
+          node tests/test_print_preview_pipeline.cjs
+          node tests/test_print_ipc_contract.cjs
+          node tests/test_price_tag_freshness.cjs
+          node tests/test_windows_installer_only.cjs
+          node tests/test_device_mode_exit_refresh.cjs
+          node tests/test_device_management_session_recovery.cjs
+          node tests/test_shift_close_status_guard.cjs
+          node tests/test_shift_close_relogin_and_cashier_auto_production.cjs
+          node tests/test_shift_lifecycle_1.3.8.cjs
+          node tests/test_cashier_device_auto_production.cjs
+          node tests/test_transaction_history_filters.cjs
+          node tests/test_purchase_limit_product_picker.cjs
+          node tests/test_planogram_navigation_cleanup.cjs
+          node tests/test_promo_schedules.js
+          node tests/test_home_dashboard_scope.js
+          node tests/test_dashboard_navigation_analytics.cjs
+          node tests/test_auto_production_search_binding.cjs
+          node tests/test_visual_identity_1.2.9.cjs
+          node tests/test_umkm_license_isolation.cjs
+          node tests/test_qr_pairing_1.3.9.cjs
+          node tests/test_umkm_revision_1.2.6.cjs
+          node tests/test_umkm_revision_1.2.7.cjs
+          node tests/test_umkm_revision_1.2.8.cjs
+          node tests/test_umkm_revision_1.3.5.cjs
+          node tests/test_umkm_revision_1.3.6.cjs
+          node tests/test_regular_production_product_picker.cjs
+          python tests/test_multikasir_sqlite_flow.py
+          python tests/test_native_android_sources.py
+
+      - name: Check Electron entry point and package metadata
+        run: |
+          node --check electron/main.cjs
+          node -e "const p=require('./package.json'); if (!p.main || !p.build || !p.build.nsis.artifactName || p.build.portable || p.scripts['desktop:build'].includes('portable')) process.exit(1); console.log('Electron installer-only metadata OK')"
+
+      - name: Build Windows installer only
+        run: npm run desktop:build
+
+      - name: Upload Windows Installer
+        uses: actions/upload-artifact@v4
+        with:
+          name: UMKMPOS-Windows-Installer
+          path: dist/*Installer*.exe
+          if-no-files-found: error
+          retention-days: 30
