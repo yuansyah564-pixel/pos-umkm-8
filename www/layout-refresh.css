@@ -1,0 +1,187 @@
+/* UMKM POS 1.2.4: unified gold/cream visual system and vector-icon polish. */
+:root{
+  --blue:#D2A900;--blue2:#A98200;--blue-light:#FFF1A8;--primary:#B88C00;--primary-hover:#987300;
+  --bg:#FFF9E9;--surface:#FFFFFF;--surface2:#FFFCF3;--text:#24271E;--muted:#777767;
+  --line:#EEE6CF;--border:#EEE6CF;--primary-soft:#FFF7D6;--shadow:0 8px 28px rgba(89,69,0,.07);
+  --umkm-gold:#FFD42A;--umkm-gold-deep:#A98200;--umkm-cream:#FFF8DC;--umkm-ink:#29291F;
+}
+body{background:var(--bg)!important;color:var(--text)!important}
+/* Consistent buttons and focus states. */
+.btn:not(.secondary):not(.danger):not(.success){background:#E2B600!important;color:#292719!important;border-color:#D4AA00!important;box-shadow:0 4px 10px rgba(169,130,0,.16)!important}
+.btn:not(.secondary):not(.danger):not(.success):hover{background:#D2A500!important;color:#211E13!important}
+.btn.secondary{background:#FFFEF8!important;border-color:#E8DDBB!important;color:#514B37!important}
+.btn.secondary:hover{background:#FFF6D6!important;border-color:#D9BD56!important}
+.field:focus,input:focus,select:focus,textarea:focus{border-color:#D5AF18!important;box-shadow:0 0 0 3px rgba(255,212,42,.22)!important;outline:0}
+.notice,.notice.warning{border-color:#F1D76C!important;background:#FFF8D9!important;color:#6E590D!important}
+.link-btn{color:#967400!important}
+/* Sidebar and settings directory. */
+.brand-mark{background:linear-gradient(145deg,#FFE56B,#D6A900)!important;color:#292719!important;box-shadow:0 7px 16px rgba(183,143,0,.2)!important}
+.nav-label{color:#A38C38!important}
+.nav-item{color:#5D5E50!important}
+.nav-item:hover{background:#FFF7D8!important;color:#8F6D00!important}
+.nav-item.active{background:#FFEFA6!important;color:#715500!important}
+.nav-item.active .nav-icon{color:#715500!important}
+.nav-icon{display:inline-flex!important;align-items:center;justify-content:center;color:#A68B2B!important;font-size:0!important}
+.nav-icon svg{display:block;width:19px;height:19px}
+.settings-menu-directory{background:#fff!important;border-color:#EFE5C5!important}
+.settings-menu-directory>p{color:#80765A!important}
+.settings-menu-directory h3,.settings-menu-directory section h3,.settings-menu-directory section h3:first-child{color:#9A7800!important}
+.settings-menu-directory button{border-bottom-color:#F0E8D2!important}
+.settings-menu-directory button:hover{background:#FFF8DF!important}
+.workspace-mode-panel{border-color:#F0DFA5!important;background:linear-gradient(135deg,#fff 0%,#FFF9E6 100%)!important}
+.workspace-mode-panel .badge{background:#FFF0A8!important;color:#765A00!important}
+.workspace-control-section{border-color:#F0DFA5!important;background:#FFF9E6!important}
+.workspace-control-section h3{color:#967400!important}
+.workspace-control-section button{border-bottom-color:#F0E8D2!important}
+.workspace-control-section button small{color:#81765A!important}
+.workspace-choice{border-color:#EEE3C4!important;background:#fff!important}
+.workspace-choice:hover{border-color:#D8B52E!important;background:#FFFBEA!important}
+/* Replace the remaining purple dashboard/home treatment with UMKM gold. */
+.purple-transactions{background:linear-gradient(120deg,#FFD42A 0%,#FFE783 72%,#FFF2B8 100%)!important;color:#292719!important;box-shadow:0 12px 28px rgba(191,150,0,.15)!important;border:1px solid #F1D66C!important}
+.purple-transactions small,.purple-transactions span{color:#66551D!important;opacity:1!important}
+.purple-transactions .purple-spark{color:#8E6B00!important;opacity:.8}
+.purple-transactions .purple-spark svg{stroke:currentColor!important}
+.purple-transactions button{background:#292719!important;color:#FFE27A!important;border:0!important;border-radius:11px!important;padding:10px 14px!important;display:inline-flex;align-items:center;gap:7px}
+.home-redesign .home-ticker{border-color:#EFE5C5!important;background:#fffdf6!important}
+.home-redesign .ticker-label{color:#806200!important;background:#FFF0A8!important}
+.home-redesign .home-hero{background:linear-gradient(118deg,#FFD42A 0%,#FFE783 58%,#FFF2B8 100%)!important;color:#292719!important;box-shadow:0 16px 35px rgba(169,130,0,.16)!important}
+.home-redesign .home-eyebrow{color:#7D6200!important}
+.home-redesign .home-hero h1{color:#292719!important}
+.home-redesign .home-hero p{color:#66551D!important}
+.home-redesign .home-primary-action{background:#292719!important;color:#FFE27A!important}
+.home-redesign .home-secondary-action{background:rgba(255,255,255,.45)!important;color:#4E4218!important;border-color:rgba(135,103,0,.25)!important}
+.home-redesign .hero-stat-foot{color:#967400!important}
+.home-redesign .hero-floating-badge{color:#765A00!important}
+.home-redesign .home-menu-icon{color:#997400!important}
+.home-redesign .home-fav.is-fav{color:#B88C00!important}
+.home-redesign .home-menu-card:hover{border-color:#D8B52E!important}
+.home-redesign .ticker-label,.home-redesign .home-menu-icon,.home-redesign .home-fav{filter:none!important}
+.overview-slide{background:linear-gradient(120deg,#FFF7D8,#FFFCF1)!important}
+.overview-slide strong{color:#715600!important}
+.carousel-dots button.active{background:#C49A00!important}
+.activity-dot{background:#C49A00!important}
+/* Dashboard panels, tabs, badges, charts and KPI icons. */
+.dash-page-heading{background:linear-gradient(118deg,#FFD42A 0%,#FFE783 62%,#FFF2B8 100%)!important;color:#292719!important;box-shadow:0 12px 28px rgba(169,130,0,.14)!important}
+.dash-page-heading p{color:#65551F!important}
+.dash-page-heading .dash-eyebrow,.dash-eyebrow{color:#856500!important}
+.dash-live-mark{color:#66551D!important;border-color:rgba(117,88,0,.25)!important}
+.dash-period-chip{background:#FFF0A8!important;color:#765A00!important}
+.dash-tab:hover{background:#FFF8DE!important;color:#806200!important}
+.dash-tab.active{background:#E9BD00!important;color:#292719!important;box-shadow:0 5px 13px rgba(169,130,0,.2)!important}
+.dash-kpi:hover{border-color:#D8B52E!important;box-shadow:0 10px 22px rgba(169,130,0,.10)!important}
+.dash-kpi-top i{background:#FFF2B8!important;color:#927000!important}
+.dash-kpi.violet .dash-kpi-top i{background:#FFF2B8!important;color:#927000!important}
+.dash-kpi.blue .dash-kpi-top i{background:#FFF8DE!important;color:#927000!important}
+.dash-chart-legend i,.dash-bar-track i{background:linear-gradient(90deg,#F7D64D,#B88C00)!important}
+.dash-chart-legend i.profit,.dash-bar-track i.green{background:linear-gradient(90deg,#72D6A7,#16865D)!important}
+.dash-bar-track i.blue{background:linear-gradient(90deg,#FFE783,#C49A00)!important}
+.dash-alert-icon.blue{color:#8D6B00!important;background:#FFF2B8!important}
+/* Icons: normalize all inline vector sizes, alignment and color inheritance. */
+.umkm-svg-icon{display:inline-block;flex:0 0 auto;vertical-align:middle;stroke:currentColor;fill:none;max-width:100%}
+.stat-icon{display:inline-flex!important;align-items:center;justify-content:center;color:#997400!important}
+.stat-icon .umkm-svg-icon{width:20px;height:20px}
+.dash-kpi-top i{display:inline-flex!important;align-items:center;justify-content:center}
+.dash-kpi-top i .umkm-svg-icon{width:18px;height:18px}
+.dash-tab i{display:inline-flex!important;align-items:center;justify-content:center;font-style:normal}
+.dash-tab i .umkm-svg-icon{width:17px;height:17px}
+.umkm-shortcut-icon{display:grid;place-items:center;color:#765A00!important;font-size:0!important}
+.umkm-shortcut-icon .umkm-svg-icon{width:21px;height:21px}
+.button-icon{display:inline-flex;align-items:center;justify-content:center;vertical-align:middle}
+.um-recipe-editor-toolbar button{display:inline-flex;align-items:center;gap:7px}
+#settingsBackBtn{display:inline-flex;align-items:center;gap:8px}
+.app-bottom-nav{border-color:#F0E6C8!important;box-shadow:0 -8px 28px rgba(89,69,0,.10)!important;background:rgba(255,255,255,.97)!important}
+.app-bottom-nav button{color:#77745F!important}
+.app-bottom-nav button.active,.app-bottom-nav button.active:not(.nav-center){color:#947000!important}
+.app-bottom-nav button.active:not(.nav-center) span{color:#947000!important}
+.app-bottom-nav .nav-center{margin-top:-24px!important}
+.app-bottom-nav .nav-center span{background:linear-gradient(145deg,#FFE66A,#D6A900)!important;color:#292719!important;box-shadow:0 7px 16px rgba(169,130,0,.28)!important;border:1px solid #E1B900!important}
+.app-bottom-nav .nav-center span img{filter:brightness(0) saturate(100%)!important}
+.app-bottom-nav .nav-center span svg{stroke:#292719!important;color:#292719!important}
+.app-bottom-nav .nav-center small,.app-bottom-nav .nav-center.active small{color:#967400!important;font-weight:850!important}
+.app-bottom-nav .nav-center.active span{background:linear-gradient(145deg,#FFE66A,#D6A900)!important}
+.mobile-bottom-nav button.active,.mobile-bottom-nav .nav-center small{color:#967400!important}
+.mobile-bottom-nav .nav-center span{background:linear-gradient(145deg,#FFE66A,#D6A900)!important;color:#292719!important;box-shadow:0 5px 12px rgba(169,130,0,.25)!important}
+.mobile-bottom-nav .nav-center span svg{stroke:#292719!important}
+/* Owner onboarding and finishing loader: keep the same yellow/cream brand. */
+#ownerSetup .os-logo{background:#FFF0A8!important;color:#967400!important}
+#ownerSetup .os-logo svg{width:30px;height:30px;stroke:currentColor}
+#ownerSetup .os-btn.alt{background:#FFF8DC!important;color:#765A00!important;border-color:#E9DDA7!important}
+#ownerFinishSplash{background:radial-gradient(circle at 50% 35%,#FFF8D8,#F5E6A6 75%)!important;color:#292719!important}
+#ownerFinishSplash .splash-name,#ownerFinishSplash .splash-caption,#ownerFinishSplash .splash-status{color:#292719!important}
+#ownerFinishSplash .splash-progress-track{background:#EDE2B9!important}
+#ownerFinishSplash .splash-progress-fill{background:linear-gradient(90deg,#FFE66A,#B88C00)!important}
+#ownerFinishSplash .splash-percent{color:#806200!important}
+.os-notice-card{color:#292719!important}
+.os-notice-card p{color:#756A48!important}
+/* Remove any remaining lavender settings backgrounds from older styles. */
+.workspace-control-section,.workspace-mode-panel,.settings-menu-directory,.settings-admin-section{box-shadow:0 5px 18px rgba(89,69,0,.045)!important}
+.workspace-control-section{background:#FFF9E6!important;border-color:#F0DFA5!important}
+.workspace-control-section h3{color:#967400!important}
+.planogram-manual-item>strong{color:#987400!important}
+#posProducts .pos-product-image-placeholder{color:#927000!important}
+@media(max-width:760px){
+  .app-bottom-nav{padding-bottom:calc(9px + env(safe-area-inset-bottom))!important}
+  .app-bottom-nav .nav-center span{width:62px!important;height:56px!important;border-radius:18px!important}
+  .dash-page-heading{padding:18px!important}
+}
+/* Additional legacy-component cleanup for screens still shared with the original POS shell. */
+.brandmark{background:linear-gradient(145deg,#FFE66A,#D6A900)!important;color:#292719!important;box-shadow:0 7px 16px rgba(169,130,0,.22)!important}
+.hero{background:linear-gradient(115deg,#FFD42A,#FFE783 76%,#FFF2B8)!important;color:#292719!important;box-shadow:0 12px 25px rgba(169,130,0,.18)!important}
+.hero p{color:#66551D!important}
+.hero-mark{color:#8E6B00!important}
+.stat-purple,.quick-icon.lavender,.home-redesign .stat-purple{background:#FFF2B8!important;color:#927000!important}
+.home-redesign .stat-blue,.quick-icon.blue{background:#FFF8DE!important;color:#927000!important}
+.home-redesign .stat-orange,.quick-icon.orange{background:#FFF1D4!important;color:#A56B00!important}
+.quick-action:hover,.product-tile:hover{border-color:#D8B52E!important}
+.quick-action span{color:#987400!important}
+.activity-dot{background:#C49A00!important}
+.overview-slide strong{color:#765A00!important}
+.overview-slide span,.overview-slide small{color:#756A48!important}
+.overview-carousel .overview-slide{border:1px solid #F0E3B8!important}
+.settings-menu-directory button img,.workspace-control-section button img{filter:none!important}
+.settings-menu-directory section button svg,.workspace-control-section button svg{width:20px;height:20px;flex:0 0 20px;color:#967400}
+.pos-lock-mark{display:flex;justify-content:center;align-items:center;width:54px;height:54px;margin:0 auto 8px;border-radius:16px;background:#FFF1A8;color:#806200}
+.pos-lock-mark svg{width:30px;height:30px}
+
+/* Transition indicator is part of the app chrome and follows the UMKM yellow identity. */
+body.page-navigating:after{background:linear-gradient(90deg,#FFE66A,#B88C00,#FFE66A)!important}
+
+/* Revisi 1.2.5: responsive Auto Produksi dan riwayat produksi */
+.um-auto-production-page{width:100%;max-width:100%;min-width:0;overflow:hidden}
+.um-auto-production-page .um-recipe-editor-layout{min-width:0;align-items:start}
+.um-auto-product-grid{display:grid!important;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:12px;align-items:stretch}
+.um-auto-product-card{min-width:0;min-height:190px;display:flex;flex-direction:column;align-items:flex-start;gap:10px;padding:15px;border:1px solid var(--border,#eadfb9);border-radius:16px;background:var(--card,#fff);overflow:hidden}
+.um-auto-product-name{display:block;max-width:100%;line-height:1.3;overflow-wrap:anywhere}
+.um-auto-product-stock{color:var(--muted,#777);font-size:13px}
+.um-auto-product-hpp{color:var(--gold-dark,#957000);font-size:15px;margin-top:auto}
+.um-auto-add-btn{width:100%;min-height:42px;white-space:normal;line-height:1.2;display:flex;align-items:center;justify-content:center;margin-top:2px}
+.um-auto-line{min-width:0;display:grid;grid-template-columns:minmax(0,1fr) minmax(110px,160px) auto;align-items:center;gap:12px;padding:13px;border:1px solid var(--border,#eadfb9);border-radius:14px;background:#fff}
+.um-auto-line-info{min-width:0;overflow-wrap:anywhere;display:flex;flex-direction:column;gap:4px}
+.um-auto-line label{min-width:0;font-size:12px;font-weight:700}
+.um-auto-line input{width:100%;min-width:0}
+.um-auto-history-filters{align-items:end;flex-wrap:wrap}
+.um-auto-history-filters label{min-width:min(100%,190px);flex:1}
+.um-auto-receipt-modal .receipt-preview iframe{max-width:100%;min-height:300px}
+#ownerSetup .os-logout-link{display:block;width:auto;margin:12px auto 0;padding:5px 10px;border:0;background:transparent;color:#8a6b00;font-size:12px;font-weight:600;text-decoration:underline;cursor:pointer}
+@media(max-width:760px){
+  #pageContent{padding-left:12px!important;padding-right:12px!important;padding-bottom:calc(120px + env(safe-area-inset-bottom))!important;overflow-x:hidden}
+  .um-auto-production-page .um-recipe-editor-layout{display:flex!important;flex-direction:column;gap:14px}
+  .um-auto-production-page .um-recipe-editor-left,.um-auto-production-page .um-recipe-editor-right{width:100%;max-width:100%;min-width:0}
+  .um-auto-production-page .um-recipe-editor-right{position:static;order:2}
+  .um-auto-product-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+  .um-auto-product-card{min-height:185px;padding:11px;border-radius:13px;gap:8px}
+  .um-auto-product-card .um-product-type{font-size:9px;line-height:1.2;white-space:normal}
+  .um-auto-product-name{font-size:14px}
+  .um-auto-product-stock{font-size:11px}
+  .um-auto-product-hpp{font-size:13px}
+  .um-auto-add-btn{font-size:12px;padding:9px 7px;min-height:40px}
+  .um-auto-line{grid-template-columns:minmax(0,1fr) minmax(90px,115px);gap:8px;padding:10px}
+  .um-auto-line>[data-auto-remove]{grid-column:1/-1;width:100%;min-height:38px}
+  .um-auto-line label{font-size:11px}
+  .um-auto-production-page .um-recipe-editor-actions{position:sticky;bottom:calc(88px + env(safe-area-inset-bottom));z-index:5;background:#fffdf4;padding:10px;border:1px solid #eadfb9;border-radius:14px;box-shadow:0 4px 14px rgba(50,40,0,.08)}
+  .um-auto-history-filters{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+  .um-auto-history-filters label:first-child,.um-auto-history-filters label:nth-child(2),.um-auto-history-filters label:nth-child(3){grid-column:1/-1}
+  .um-auto-receipt-modal{max-height:calc(100dvh - 24px)!important;padding:10px!important}
+  .um-auto-receipt-modal .receipt-preview iframe{height:55vh!important;min-height:260px}
+}
+@media(max-width:390px){.um-auto-product-grid{grid-template-columns:1fr}.um-auto-product-card{min-height:0}.um-auto-production-page .um-recipe-editor-toolbar{align-items:flex-start}.um-auto-production-page .um-recipe-editor-toolbar>button{max-width:100%;white-space:normal}}

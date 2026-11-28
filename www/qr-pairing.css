@@ -1,0 +1,12 @@
+body.barcode-scanner-active { visibility: hidden !important; background: transparent !important; }
+body.barcode-scanner-active .umkm-qr-scan-overlay { visibility: visible !important; }
+.umkm-qr-scan-overlay { position: fixed; inset: 0; z-index: 2147483001; display: flex; align-items: center; justify-content: center; padding: 20px; box-sizing: border-box; color: #fff; background: rgba(0,0,0,.18); visibility: visible; }
+.umkm-qr-scan-panel { width: min(420px,100%); min-height: 390px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 16px; padding: 18px; border-radius: 20px; box-sizing: border-box; background: rgba(15,23,42,.22); text-align: center; position: relative; }
+.umkm-qr-scan-top { width: 100%; display: flex; align-items: center; justify-content: space-between; font-size: 18px; }
+.umkm-qr-scan-close { width: 38px; height: 38px; border: 0; border-radius: 50%; color: #fff; background: rgba(255,255,255,.18); font-size: 26px; cursor: pointer; }
+.umkm-qr-scan-guide { width: min(66vw,270px); height: min(66vw,270px); max-height: 270px; border: 3px solid #fff; border-radius: 22px; box-shadow: 0 0 0 999px rgba(0,0,0,.12); box-sizing: border-box; position: relative; }
+.umkm-qr-scan-guide:before,.umkm-qr-scan-guide:after { content: none; display: none; }
+.umkm-qr-scan-panel > *:not(video) { position: relative; z-index: 1; }
+.umkm-qr-scan-panel p { margin: 0; font-weight: 600; }
+.umkm-qr-scan-panel small { opacity: .86; }
+.umkm-qr-scan-video { display: none; position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: 0; opacity: .78; border-radius: 20px; }
