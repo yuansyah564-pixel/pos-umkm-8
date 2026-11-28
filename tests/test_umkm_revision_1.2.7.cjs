@@ -1,0 +1,34 @@
+'use strict';
+const assert = require('node:assert/strict');
+const fs = require('node:fs');
+const path = require('node:path');
+const root = path.join(__dirname, '..');
+const mod = fs.readFileSync(path.join(root, 'www/umkm-module.js'), 'utf8');
+const app = fs.readFileSync(path.join(root, 'www/app.js'), 'utf8');
+const css = fs.readFileSync(path.join(root, 'www/umkm-theme.css'), 'utf8');
+const icons = fs.readFileSync(path.join(root, 'www/vector-icons.js'), 'utf8');
+const pkg = JSON.parse(fs.readFileSync(path.join(root, 'package.json'), 'utf8'));
+const check = (condition, message) => { assert.ok(condition, message); console.log('PASS ' + message); };
+
+check(/^1\.3\./.test(pkg.version), 'package metadata reflects a current 1.3.x release');
+check(/purchaseEditor:\s*umkmPurchaseEditorPage/.test(mod) && /function umkmPurchaseEditorPage\(/.test(mod), 'purchase opens on a dedicated page instead of a full purchase popup');
+check(/function openPurchaseCategoryPicker\(/.test(mod) && /data-purchase-category="Bahan Baku"/.test(mod) && /data-purchase-category="Kemasan"/.test(mod) && /data-purchase-category="Operasional"/.test(mod), 'purchase item selection begins with the three requested inventory categories');
+check(/function openPurchaseItemPicker\(category\)/.test(mod) && /productsOf\('raw'\)\.filter\(p=>\(p\.category\|\|'Bahan Baku'\)===category\)/.test(mod) && /data-purchase-pick/.test(mod), 'purchase category picker lists matching master items and returns the selected item to the purchase page');
+check(/um-purchase-table-head[\s\S]*?Nama Item<\/div><div>\$\{linkedPO\?'Qty Diterima':'Qty'\}<\/div><div>Harga Beli<\/div><div>Total Qty × Harga<\/div>/.test(mod) && /data-purchase-step/.test(mod) && /data-purchase-qty/.test(mod) && /data-purchase-price/.test(mod) && /money\(Number\(r\.qty\|\|0\)\*Number\(r\.cost\|\|0\)\)/.test(mod), 'purchase page contains four item columns, editable receipt quantities/prices and automatic line totals');
+check(/purchaseLandedCost/.test(mod) && /baseQty:landed\.baseQty/.test(mod) && /p\.cost=before>0\?/.test(mod), 'purchase saving preserves base-unit conversion, allocated landed cost and weighted average item cost');
+check(/function umkmStockMenuPage\(/.test(mod) && /\['stock','Stok','stock'\]/.test(mod) && /\['stockMutations','Mutasi','activity'\]/.test(mod) && /\['stocktake','Stok Opname','stocktake'\]/.test(mod) && /\['stocktakeHistory','Riwayat Stok Opname','calendar'\]/.test(mod), 'Stock & Mutasi parent has four separate submenu entries');
+const stockPageBody = (mod.match(/function umkmStockPage\(\)\{([\s\S]*?)\n  \}/)||[])[1]||'';
+check((mod.match(/function umkmStockPage\(/g)||[]).length === 1 && !stockPageBody.includes('Mutasi Stok'), 'stock page is defined once and does not duplicate the stock mutation panel');
+check(/function umkmStockMutationsPage\(/.test(mod) && /id="umMutationSearch"/.test(mod) && /id="umMutationFrom"/.test(mod) && /id="umMutationTo"/.test(mod), 'stock mutation history has its own page with search and date filters');
+check(/function umkmStocktakePage\(/.test(mod) && /umStocktakeSelected/.test(mod) && /data-stocktake-select/.test(mod) && /Pilih langsung item persediaan/.test(mod), 'stock opname selects inventory items directly without rack selection');
+check(/function startUmkmStocktake\(/.test(mod) && /scope:'selected'/.test(mod) && !/rackId:\s*['"]ALL['"]/.test(mod), 'stocktake records selected items with no rack assignment');
+check(/function stockMovementsSince\(/.test(mod) && /afterCount/.test(mod) && /line\.productId\?\?line\.idProduct\?\?line\.id/.test(mod) && /Number\(line\.baseQty\?\?line\.qty\?\?0\)/.test(mod), 'stocktake posting reconciles timestamped sales, purchases, production and outgoing movements safely');
+check(/function umkmStocktakeHistoryPage\(/.test(mod) && /id="umStockHistFrom"/.test(mod) && /id="umStockHistTo"/.test(mod) && /x\.nik/.test(mod) && /x\.cashierName/.test(mod), 'stocktake history displays operator identity and supports date range filters');
+check(/function umkmSettingsMenuProducts\(/.test(mod) && /function umkmSettingsMenuOperational\(/.test(mod) && /function umkmAddonsPage\(/.test(mod) && /function umkmMenuRows\(/.test(mod), 'Products, Operational and Add-on all use the shared icon-led vertical menu renderer');
+check(/menuProducts:'products'/.test(app) && /menuOperational:'package'/.test(app) && /stockMenu:'stock'/.test(app), 'Settings parent menu rows use consistent SVG icons');
+check(/ingredients:\s*'<path/.test(icons) && /overhead:\s*'<rect/.test(icons) && /stocktake:\s*'<rect/.test(icons) && /window\.umkmSvgIcon\s*=\s*svg/.test(icons), 'Operational, stocktake and inventory icons exist as local SVG vectors');
+check(/settings-cashier-menu[\s\S]*?row\('Pengaturan Printer'[\s\S]*?row\('Pengaturan Struk'/.test(app) && /section==='cashierSettingsMenu'\) return isServerWorkspace\(\)\?[\s\S]*?data-settings-section=\"cashier\"/.test(app), 'Cashier settings expose only Printer and Receipt while layout remains in Server settings');
+check(/\.um-purchase-table-head/.test(css) && /\.um-stocktake-pick-row/.test(css) && /@media\(max-width:640px\)/.test(css), 'purchase and direct stocktake layouts are responsive on mobile screens');
+check(/purchaseEditor:'purchaseReceipts'/.test(mod) && /purchaseReceipts:'purchases'/.test(mod) && /purchasePreOrders:'purchases'/.test(mod) && /stock:'stockMenu'/.test(mod) && /stockMutations:'stockMenu'/.test(mod) && /stocktake:'stockMenu'/.test(mod) && /stocktakeHistory:'stockMenu'/.test(mod) && /umkmNavigationStack\.push\(before\)/.test(mod) && /umkmBackToPrevious=function/.test(mod), 'back navigation from purchase and stock submenus returns to the previous context');
+
+console.log('UMKM POS 1.2.7 compatibility checks passed.');

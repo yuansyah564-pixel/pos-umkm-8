@@ -1,0 +1,17 @@
+'use strict';
+const assert = require('node:assert/strict');
+const fs = require('node:fs');
+const path = require('node:path');
+const app = fs.readFileSync(path.join(__dirname, '../www/app.js'), 'utf8');
+const match = app.match(/function purchaseLimitsPage\(\)\{[\s\S]*?\n\}/);
+assert.ok(match, 'purchase limit page function exists');
+assert.match(match[0], /id="limitProductF2"/);
+assert.match(match[0], /id="limitProductId"/);
+assert.doesNotMatch(match[0], /id="limitPickerResults"/, 'product list is no longer rendered inline under the form');
+assert.match(app, /const body=`<form id="limitPickerForm">/);
+assert.match(app, /const picker=modal\('Pilih Produk',body\);if\(!picker\)return;picker\.onsubmit=e=>e\.preventDefault\(\)/);
+assert.match(app, /data-limit-pick=/);
+assert.match(app, /lid\.value=product\.id;ls\.value=/);
+assert.match(app, /search\.addEventListener\('input',draw\)/);
+assert.match(app, /picker\.querySelector\('#limitPickerCancel'\)\.onclick=closeModal/);
+console.log('PASS: purchase limit product picker opens as a working modal and stores selected product.');

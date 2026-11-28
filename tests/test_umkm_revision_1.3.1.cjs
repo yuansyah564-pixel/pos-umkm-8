@@ -1,0 +1,16 @@
+'use strict';
+const assert=require('node:assert/strict');
+const fs=require('node:fs');
+const path=require('node:path');
+const root=path.join(__dirname,'..');
+const app=fs.readFileSync(path.join(root,'www/app.js'),'utf8');
+const mod=fs.readFileSync(path.join(root,'www/umkm-module.js'),'utf8');
+const pkg=JSON.parse(fs.readFileSync(path.join(root,'package.json'),'utf8'));
+assert.match(pkg.version,/^1\.3\./);
+assert.match(app,/UMKM_POS_APP_VERSION='1\.3\.9'/);
+for(const key of ['consignmentSuppliers','consignmentReceipts','consignmentPOs','consignmentReturns','masterSchedules'])assert.ok(app.includes(key),`${key} retained`);
+for(const page of ['consignmentMenu','consignmentSuppliers','consignmentReceipts','consignmentProducts','consignmentStock','consignmentPOs','consignmentReturns'])assert.ok(mod.includes(`${page}:`),`${page} retained`);
+assert.match(mod,/function v132ReceiptShare\(/);
+assert.match(mod,/function v132MasterSchedulesPage\(/);
+assert.match(mod,/function v132ConsignmentMenu\(/);
+console.log('UMKM POS 1.3.1 compatibility smoke checks passed against the 1.3.4 purchasing and production patch.');

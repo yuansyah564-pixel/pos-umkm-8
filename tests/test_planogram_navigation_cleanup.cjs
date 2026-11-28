@@ -1,0 +1,14 @@
+'use strict';
+const assert = require('node:assert/strict');
+const fs = require('node:fs');
+const path = require('node:path');
+const root = path.join(__dirname, '..');
+const html = fs.readFileSync(path.join(root, 'www/index.html'), 'utf8');
+const app = fs.readFileSync(path.join(root, 'www/app.js'), 'utf8');
+assert.doesNotMatch(html, /data-page="racks"/, 'legacy rack settings navigation is removed');
+assert.match(app, /const allPages=\[[^\]]*'planogram'/);
+assert.doesNotMatch(app.match(/const allPages=\[[^\]]*\];/)?.[0] || '', /'racks'/, 'legacy rack page is not shown in permissions list');
+assert.match(app, /function go\(k\)\{if\(k==='racks'\)k='planogram'/, 'old rack entry redirects to Planogram Rak');
+assert.match(app, /function planogramPage\(/, 'Planogram Rak remains the rack-management destination');
+assert.match(app, /db\.racks/);
+console.log('PASS: redundant rack settings menu removed while preserving rack data and Planogram Rak.');

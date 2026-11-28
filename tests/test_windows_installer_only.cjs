@@ -1,0 +1,12 @@
+const assert = require('node:assert/strict');
+const fs = require('node:fs');
+const path = require('node:path');
+const pkg = JSON.parse(fs.readFileSync(path.join(__dirname, '../package.json'), 'utf8'));
+const workflow = fs.readFileSync(path.join(__dirname, '../.github/workflows/main.yml'), 'utf8');
+assert.equal(pkg.scripts['desktop:build'], 'electron-builder --win nsis --x64 --publish never');
+assert.deepEqual(pkg.build.win.target, [{ target: 'nsis', arch: ['x64'] }]);
+assert.equal(pkg.build.portable, undefined);
+assert.doesNotMatch(workflow, /electron-builder --win nsis portable|dist\/\*\.exe/);
+assert.match(workflow, /dist\/\*Installer\*\.exe/);
+assert.match(workflow, /name: UMKMPOS-Windows-Installer/);
+console.log('PASS: Windows build produces Installer only, without Portable EXE');

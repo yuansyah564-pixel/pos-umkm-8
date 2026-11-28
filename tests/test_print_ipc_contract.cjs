@@ -1,0 +1,11 @@
+const assert = require('node:assert/strict');
+const fs = require('node:fs');
+const path = require('node:path');
+const app = fs.readFileSync(path.join(__dirname, '../www/app.js'), 'utf8');
+const main = fs.readFileSync(path.join(__dirname, '../electron/main.cjs'), 'utf8');
+const preload = fs.readFileSync(path.join(__dirname, '../electron/preload.cjs'), 'utf8');
+assert.match(app, /printHtml\(\{html:previewHtml,title:safeTitle\}\)/, 'renderer sends one payload object');
+assert.match(preload, /printHtml:\s*\(content,\s*title\s*=.*?\)\s*=>\s*ipcRenderer\.invoke\('posmini-print:html',\s*typeof content === 'object'.*?\{ html: String\(content \?\? ''\), title \}\)/s, 'preload wraps legacy string calls');
+assert.match(main, /typeof payload === 'string' \? payload : \(payload\?\.html \?\? ''\)/, 'main process accepts string and object payloads');
+assert.match(main, /payload\.title \|\| 'UMKM POS - Print'/, 'print window receives the supplied document title');
+console.log('PASS: Electron print IPC payload contract is consistent');

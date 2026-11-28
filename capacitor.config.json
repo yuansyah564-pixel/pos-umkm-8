@@ -1,0 +1,9 @@
+{
+  "appId": "id.umkmpos.multimode",
+  "appName": "UMKM POS",
+  "webDir": "www",
+  "bundledWebRuntime": false,
+  "android": {
+    "allowMixedContent": true
+  }
+}

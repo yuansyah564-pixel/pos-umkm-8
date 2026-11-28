@@ -1,0 +1,11 @@
+const assert = require('node:assert/strict');
+const fs = require('node:fs');
+const app = fs.readFileSync(require('node:path').join(__dirname, '../www/app.js'), 'utf8');
+assert.match(app, /setInterval\(runPOSBackgroundSync,5000\)/, 'automatic sync must run every 5 seconds');
+assert.match(app, /if\(mode==='server'\)\{\s*await publishServerMasterData\(\);\s*\}else\{\s*await pullServerMasterData\(\);\s*\}/, 'Server pushes and Kasir pulls master data');
+assert.match(app, /function isPOSBackgroundSyncBusy\(\)[\s\S]*?posMiniCheckoutBusy[\s\S]*?posMiniPendingSyncRunning[\s\S]*?modalRoot \.modal/, 'sync must respect active transaction and modal state');
+assert.match(app, /function checkout\(\)[\s\S]*?modal\('Proses Pembayaran'/, 'payment details are presented in a modal after clicking the CTA');
+assert.match(app, /paymentDetails=hasReturn\?null:/, 'payment metadata is added only to non-return payment flow');
+assert.match(app, /const receiptSale=\{\.\.\.sale,paymentDetails:sale\.paymentDetails\?\{\.\.\.sale\.paymentDetails\}:null\}/, 'immediate receipt uses an ephemeral copy');
+assert.match(app, /sale\.paymentDetails\.cardNumberDisplay=''/, 'full prepaid number is cleared before storage/transmission');
+console.log('Background sync policy tests passed.');
